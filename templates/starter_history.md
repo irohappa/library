@@ -1,4 +1,6 @@
-# Preamble
+# Starter Template History
+
+Notion の「#」に残していた、解答の冒頭に貼るテンプレートの記録。
 
 - tatyam さんの [テンプレート解説](https://trap.jp/post/1224/) ・ [記事で紹介された提出例](https://atcoder.jp/contests/arc113/submissions/20376392)
 
