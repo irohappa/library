@@ -10,5 +10,6 @@ struct point{
 };
 ```
 
+- [Polar Angle Sort](polar_angle_sort.md)
 - [Convex Hull](convex_hull.md)
 - [Test](test.md)

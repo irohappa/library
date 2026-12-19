@@ -1,5 +1,7 @@
 # Lazy Segment Tree si Monoid
 
+- [ACL Lazy Segment Tree Template](acl_template.md)
+- [Range Add and Maximum (ACL)](range_add_max.md)
 - [RAQ RMQ](raq_rmq.md)
 - [RAQ RSQ](raq_rsq.md)
 - [Example](example.md)

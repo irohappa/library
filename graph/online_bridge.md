@@ -1,3 +1,21 @@
+# Online Bridge
+
+## 使い方
+
+GNU C++17 で `#include <bits/stdc++.h>`、`using namespace std;`、`using ll = long long;` を使う。 頂点番号は 0 始まり。無向辺を追加するたびに `cnt` が現在の橋の本数になる。
+
+`vi` は `vector<ll>`、`all(x)` は `(x).begin(),(x).end()`。
+
+```cpp
+OnlineBridge ob(3);
+ob.add_edge(0,1);
+ob.add_edge(1,2); // ob.cnt == 2
+ob.add_edge(2,0); // ob.cnt == 0
+```
+
+## コード
+
+```cpp
 struct OnlineBridge{
     ll n,cnt = 0,it = 0;
     vi dsu,uf,ufsi,par,lastv;
@@ -86,9 +104,16 @@ struct OnlineBridge{
         }else merge_path(u,v);
     }
 };
+```
+
+## 使用例：辺の削除を逆順に処理する
+
+入力は 1 始まり。初期グラフは単純グラフとし、各辺は高々 1 回削除する。提出テンプレートの `pa`（`pair<ll,ll>`）、`rep`、`in`、`o` を使う。
+
+```cpp
 void solve(){
-	ll n,m,q;
-	cin >> n >> m >> q;
+    ll n,m,q;
+    cin >> n >> m >> q;
     vector<set<pa>> ad(q+1);
     vi ans(q);
     rep(i,m){
@@ -117,3 +142,4 @@ void solve(){
     reverse(all(ans));
     rep(i,q) o(ans[i]);
 }
+```

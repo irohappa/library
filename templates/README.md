@@ -1,5 +1,7 @@
 # Templates
 
+- [Solve Loop Template](solve_loop.md)
+- [Single Case Template](single_case.md)
 - [Starter Template History](starter_history.md)
 
 - [1](1.md)
