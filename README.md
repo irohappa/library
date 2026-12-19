@@ -18,7 +18,6 @@
 - [String Algorithms](string_algorithms/)
 - [DP](dp/)
 - [Parsing](parsing.md)
-- [A](a.md)
 - [Sample Input](sample_input.md)
 - [Flow](flow.md)
 - [Min Cost Flow](min_cost_flow.md)
@@ -31,4 +30,3 @@
 - [Techniques](techniques/)
 - [Geometry](geometry/)
 - [AtCoder Library](atcoder_library.md)
-- [EGOI](egoi/)
