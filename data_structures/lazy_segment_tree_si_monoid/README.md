@@ -6,6 +6,29 @@
 - [RAQ RSQ](raq_rsq.md)
 - [Example](example.md)
 
+## 使い方
+
+GNU C++17、`#include <bits/stdc++.h>`、`using namespace std;`、`using ll = long long;` を使う。添字は 0 始まり、区間は半開区間 `[l,r)`（`0 <= l <= r <= N`）。下の本体と、使うモノイド（例は [RangeAddSum](raq_rsq.md)）を貼る。[代入版](../lazy_segment_tree_val.md) と同名なので併用時は改名する。
+
+```cpp
+vector<RangeAddSum::Node> a = {{3,1},{1,1},{4,1}};
+lazy_segment_tree<RangeAddSum> seg(a);
+seg.apply(0,2,5);
+seg.set(1,{2,1});
+ll ans = seg.q(0,3).val; // 8+2+4 = 14
+```
+
+- `seg(N)` は全要素が `e()`。初期値が 0 の配列には各ページのベクタ例を使う。
+- `apply(l,r,f)` は区間に作用し、`set(p,x)` は 1 点を上書きする（`0 <= p < N`）。`q(l,r)` は左から順に集約する。空区間の更新は何もせず、取得は `e()`。
+- `T` の結合的な演算 `op` の単位元は `e()`。作用 `E` の単位元は `id()`。各作用は `op` に分配できるようにする。
+- `composition(f,g)` は **先に g、後に f**。つまり `mapping(composition(f,g),x) == mapping(f,mapping(g,x))`。子に残った古い操作に親から来た新しい操作を重ねる。
+
+## 計算量
+
+構築とメモリは O(N)、更新と取得は 1 回 O(log N)。 各演算は O(1) とする。
+
+## コード
+
 ```cpp
 template <typename Monoid>
 struct lazy_segment_tree{
@@ -13,7 +36,7 @@ struct lazy_segment_tree{
     using E = typename Monoid::E;
 
     ll n = 1;
-    ll log = 0; 
+    ll log = 0;
     vector<T> d;
     vector<E> lz;
     Monoid m;
@@ -43,11 +66,9 @@ struct lazy_segment_tree{
     }
 
     void push(ll k){
-        if(lz[k] != m.id()){
-            all_apply(2*k, lz[k]);
-            all_apply(2*k + 1, lz[k]);
-            lz[k] = m.id();
-        }
+        all_apply(2*k,lz[k]);
+        all_apply(2*k+1,lz[k]);
+        lz[k] = m.id();
     }
 
     // --- 公開関数 ---
