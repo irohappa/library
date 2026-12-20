@@ -10,4 +10,4 @@
 - [Auxiliary Tree](auxiliary_tree.md)
 - [Lowlink](lowlink.md)
 - [Traversal](traversal.md)
-- [Trie](trie.hpp)
+- [Trie](trie.md)

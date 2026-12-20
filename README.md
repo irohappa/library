@@ -9,6 +9,7 @@
 ## Contents
 
 - [Templates](templates/) · [Starter Template History](templates/starter_history.md)
+- [Code Style](code_style.md)
 - [Snippets](snippets/)
 - [Data Structures](data_structures/)
 - [Maze Template](maze_template.md)
@@ -19,8 +20,7 @@
 - [DP](dp/)
 - [Parsing](parsing.md)
 - [Sample Input](sample_input.md)
-- [Flow](flow.md)
-- [Min Cost Flow](min_cost_flow.md)
+- [Flow](flow/)
 - [ch](ch/)
 - [Fast Exponentiation](fast_exponentiation/)
 - [Binary Search](binary_search/)
