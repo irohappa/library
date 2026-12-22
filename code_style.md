@@ -33,6 +33,8 @@ dfs(dfs,0);
 - [デフォルト](snippets/default.md) の整数は添字も含めて `ll` が基本。`vi` は `vector<ll>`。次元が増えると `vi → vvi → vvvi`、ペアなら `pa → vp → vvp` と読む。
 - [グラフ](snippets/graph.md) は `vvi g(n);`、[重み付き](snippets/weighted_graph.md) は `vvp g(n);`。入力直後に `--u; --v;` して、重み付きでは **コストが先、行き先が後** の `pa(c,v)` を積む。Dijkstra でも `to.first` がコスト、`to.second` が行き先になる。
 - 添字で回すときは `rep(i,n)`、要素をたどるときは `for(auto u:g[v])`。[木 DP](dp/quadratic_tree_dp.md) の畳み込みは `rep(i,n) rep(j,m){`、[ワーシャルフロイド](graph/floyd_warshall.md) は `rep(k,n) rep(i,n) rep(j,n) chmin(...);` と、ループの順番が横一列に並ぶ。
+- 添字を増減するときは `++i`、`--i` のように前置が基本。`a[i++]` のように更新前の値を使うときは後置にする。
+- [セグ木](data_structures/segment_tree/monoid.md) で親に上がるときなど、非負の添字を半分にするなら `l>>=1` より `l /= 2` 派。
 - `ll n,m;` や `dfs(dfs,u,v);` のようにカンマの後を詰め、開始波括弧は同じ行に置くことが多い。代入は `dist[u] = dist[v] + 1;`、添字や引数は `dp[i+j]` や `rep(i,n-1)` のように詰める例がある。
 
 ## 問題ごとに変わる部分を小さく切り出す
